@@ -9,9 +9,10 @@ import { useTheme } from '@/theme';
 
 type SymbolName = SymbolViewProps['name'];
 
-const icon =
-  (name: SymbolName) =>
-  ({ color }: { color: ColorValue }) => <SymbolView name={name} tintColor={color} size={24} />;
+const icon = (name: SymbolName) =>
+  function TabIcon({ color }: { color: ColorValue }) {
+    return <SymbolView name={name} tintColor={color} size={24} />;
+  };
 
 const badge = (n: number | undefined) => (n && n > 0 ? (n > 99 ? '99+' : n) : undefined);
 

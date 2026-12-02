@@ -37,7 +37,7 @@ export default function UserProfileScreen() {
           <RelationshipAction userId={profile.id} relationship={profile.relationship} />
           {profile.relationship === 'contacts' ? (
             <Text variant="caption" muted style={styles.center}>
-              You're contacts
+              {"You're contacts"}
             </Text>
           ) : null}
         </View>

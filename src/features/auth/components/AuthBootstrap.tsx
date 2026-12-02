@@ -46,7 +46,7 @@ function RestoreFailed({ message, onRetry, onSignOut }: { message: string; onRet
     <SafeAreaView style={[styles.root, { backgroundColor: t.colors.background }]}>
       <View style={styles.body}>
         <Text variant="heading" style={styles.center}>
-          You're offline
+          {"You're offline"}
         </Text>
         <Text muted style={styles.center}>
           {message}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { Avatar, Banner, Button, Divider, SectionHeader, Text, TextField } from '@/components/ui';
@@ -22,10 +22,13 @@ export default function ProfileScreen() {
   const [error, setError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
 
-  useEffect(() => {
+  // Re-sync the form when the saved profile changes (adjusting state during render, not in an effect).
+  const [synced, setSynced] = useState({ displayName: me?.displayName, bio: me?.bio });
+  if (synced.displayName !== me?.displayName || synced.bio !== me?.bio) {
+    setSynced({ displayName: me?.displayName, bio: me?.bio });
     setDisplayName(me?.displayName ?? '');
     setBio(me?.bio ?? '');
-  }, [me?.displayName, me?.bio]);
+  }
 
   if (!me) return null;
 

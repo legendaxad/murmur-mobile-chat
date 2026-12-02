@@ -44,7 +44,6 @@ export function ChatProvider({ user, children }: { user: Me; children: ReactNode
 
   useEffect(() => {
     let active = true;
-    setStorageError(null);
     openChatCache(user.id)
       .then((s) => active && setStorage(s))
       .catch((err: unknown) => {
@@ -68,7 +67,9 @@ export function ChatProvider({ user, children }: { user: Me; children: ReactNode
     onSessionClosed: () => dispatch(connectionChanged({ status: 'error', error: 'Your chat session ended.' })),
     onSessionError: () => dispatch(connectionChanged({ status: 'error', error: "Couldn't renew your chat session." })),
   });
-  callbacksRef.current.fetchSession = fetchSession;
+  useEffect(() => {
+    callbacksRef.current.fetchSession = fetchSession;
+  }, [fetchSession]);
 
   const chatOptions = useMemo(
     () =>
@@ -86,7 +87,14 @@ export function ChatProvider({ user, children }: { user: Me; children: ReactNode
     [storage],
   );
 
-  if (storageError) return <ErrorState message={storageError} onRetry={() => setStorageAttempt((n) => n + 1)} />;
+  const retryStorage = () => {
+    setStorageError(null);
+    setStorageAttempt((n) => n + 1);
+  };
+
+  if (storageError) return <ErrorState message={storageError} onRetry={retryStorage} />;
+  // False positive: callbacksRef is read only inside the SDK's onInitialized callback, never during render.
+  // eslint-disable-next-line react-hooks/refs
   if (!chatOptions) return <LoadingState label="Preparing chat" />;
 
   return (

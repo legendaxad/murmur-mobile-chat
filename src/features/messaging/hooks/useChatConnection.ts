@@ -23,7 +23,9 @@ export function useChatConnection(user: Me, fetchSession: FetchSendbirdSession) 
 
   // Latest functions without re-running the effect (UIKit recreates them on some renders).
   const latest = useRef({ connect, disconnect, fetchSession });
-  latest.current = { connect, disconnect, fetchSession };
+  useEffect(() => {
+    latest.current = { connect, disconnect, fetchSession };
+  }, [connect, disconnect, fetchSession]);
 
   useEffect(() => {
     const refreshUnread = () =>

@@ -28,7 +28,6 @@ function write(level: Level, scope: string, message: string, context?: Context) 
   if (!__DEV__) return;
   const line = `[${scope}] ${message}`;
   const args = context ? [line, redact(context)] : [line];
-  // eslint-disable-next-line no-console
   console[level](...args);
 }
 
